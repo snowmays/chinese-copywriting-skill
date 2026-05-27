@@ -1,0 +1,50 @@
+{
+  "skill_name": "chinese-copywriting-skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我按中文排版指北格式化这段公众号文章草稿:\n\n今天聊聊我用ChatGPT和Claude写代码的一些心得。先说背景:我是个python和typescript全栈,平时主力写后端API,最近半年开始重度依赖AI辅助编程。\n\n用下来Claude在长上下文(超过50k tokens)的代码任务里明显比gpt4稳定,尤其是改老代码、重构这种活,Claude会先把整个文件读一遍再动手,而ChatGPT经常上来就猜.但ChatGPT在写新功能、出demo的时候更快.\n\n我的工作流大概是这样:debug用Claude,出原型用ChatGPT,写文档两个都用但更喜欢Claude的中文输出.费用上Claude pro一个月20刀,GPT plus也是20刀,我两个都订了,加起来40刀/月,对独立开发者来说不算贵.\n\n顺便提一下,最近Claude新出的Computer Use功能挺有意思,可以直接操作浏览器和文件系统,不过bug还挺多,生产环境别用.",
+      "expected_output": "整篇文章按 6 条规则做了排版校对,所有中英文/中数字之间加了空格,半形逗号句号改为全形,专名(ChatGPT/Claude/Python/TypeScript/API/GPT-4/Computer Use)全部规范大小写,并附带逐条修改清单",
+      "files": [],
+      "expectations": [
+        "输出包含「用 ChatGPT」(中英文之间有空格)",
+        "输出包含「GPT-4」(不是「gpt4」)",
+        "输出包含「Python」(不是「python」)",
+        "输出包含「TypeScript」(不是「typescript」)",
+        "输出包含「Claude Pro」(不是「Claude pro」)",
+        "输出包含「20 刀」(中文与数字之间有空格)",
+        "输出包含结构化的修改清单(每条改动有原文→修改后→规则归属)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "这段技术 markdown 文档帮我整理下排版,代码块里的内容别动:\n\n## 安装autocorrect\n\n在Windows上用Scoop安装autocorrect非常简单,只需要2步:\n\n1.先装Scoop(如果没装),在PowerShell里跑:\n\n```powershell\nSet-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser\nirm get.scoop.sh | iex\n```\n\n2.然后装autocorrect:\n\n```\nscoop install autocorrect\n```\n\n验证装好了用 `autocorrect --version` 命令,正常会输出版本号(比如`2.13.3`).\n\n安装包大概15MB左右,下载速度取决于你的网络,我这边大概30秒装完.官方仓库地址:https://github.com/huacnlee/autocorrect ,如果有问题可以去issue区提.\n\n装好后跑 `autocorrect --fix 你的文件.md` 就能自动格式化整个markdown文件了,改动会直接写回原文件,建议先用git commit备份.",
+      "expected_output": "正文部分按规则修改(中英文/数字空格、全形标点、专名如 Windows/Scoop/autocorrect/PowerShell/Markdown/Git/GitHub 等),但代码块(``` 包裹的两段)和 inline code(`...`)以及 URL 完全不动",
+      "files": [],
+      "expectations": [
+        "PowerShell 代码块内的 `Set-ExecutionPolicy ... iex` 内容未被修改",
+        "第二个代码块内的 `scoop install autocorrect` 未被修改",
+        "URL `https://github.com/huacnlee/autocorrect` 未被修改",
+        "inline code `autocorrect --version` 未被修改",
+        "正文出现「15 MB」(数字与单位之间加了空格)",
+        "正文出现「在 Windows 上」(中英文空格)",
+        "输出包含结构化的修改清单"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "这段产品介绍写完看着别扭,帮我按排版规范处理一下:\n\n我们家新出的智能音箱A1 Pro,配备了高通骁龙8gen2芯片,内存16GB,存储256gb,支持wifi6和蓝牙5.3,续航长达12小时,售价仅999元!!!现在京东、天猫同步开售,新品首发立减100块,到手只要899!!!赶紧抢吧!!!",
+      "expected_output": "中英文/数字之间加空格、单位规范(GB大小写一致 + 数字与单位空格)、专名大小写(高通骁龙8 Gen 2 / Wi-Fi 6 / 蓝牙 5.3)、重复感叹号合并为单个,以及半形标点转全形",
+      "files": [],
+      "expectations": [
+        "输出包含「Wi-Fi 6」(不是「wifi6」)",
+        "输出包含「8 Gen 2」(高通骁龙规范写法)",
+        "输出包含「256 GB」(单位大写规范)",
+        "三处「!!!」全部合并为单个「！」",
+        "输出包含「999 元」(中文与数字之间有空格)",
+        "未额外修改原文内容(不擅自把「立减 100 块」改为「立减 100 元」等)",
+        "输出包含结构化的修改清单"
+      ]
+    }
+  ]
+}
