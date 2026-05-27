@@ -2,9 +2,9 @@
 
 # chinese-copywriting-skill
 
-按「[中文文案排版指北](https://github.com/sparanoid/chinese-copywriting-guidelines)」规则做中文排版校对的 Claude Code skill。
+中文里夹着英文、数字、单位时，排版细节最容易写乱——英文紧贴汉字、半形标点混在中文段落里、专有名词大小写随手写。一处两处不打紧，累积下来一段文字就读着「随便」。「[中文文案排版指北](https://github.com/sparanoid/chinese-copywriting-guidelines)」是中文开源社区里流传较广的一份处理这些细节的规范。本仓库把那套规则做成 Claude Code skill——粘一段中文文本给 Claude，按规则做一次完整校对，并附一份修改清单标注每处改动对应哪条规则。
 
-把：
+例如，把：
 
 ```
 今天用ChatGPT写了篇关于macos的文章,花了30分钟,效果还不错!
@@ -15,8 +15,6 @@
 ```
 今天用 ChatGPT 写了篇关于 macOS 的文章，花了 30 分钟，效果还不错！
 ```
-
-并附一份修改清单，标注每处改动对应的规则。
 
 ## 安装
 

@@ -2,21 +2,19 @@
 
 # chinese-copywriting-skill
 
-A Claude Code skill that proofreads Chinese typography per sparanoid's [Chinese Copywriting Guidelines](https://github.com/sparanoid/chinese-copywriting-guidelines).
+Chinese text mixed with English, digits, and units tends to get sloppy in typography: Latin letters glued to Han characters, half-width punctuation in Chinese sentences, proper nouns written without consistent capitalization. Each issue is small on its own, but together they make a paragraph feel careless. The [Chinese Copywriting Guidelines](https://github.com/sparanoid/chinese-copywriting-guidelines) by sparanoid is a widely-cited rule set in the Chinese open-source community that addresses exactly these details. This repo wraps those rules into a Claude Code skill — paste a paragraph of Chinese text, and Claude proofreads it against the rules, returning the fixed text along with a change list that cites the rule behind each edit.
 
-It turns:
+For example:
 
 ```
 今天用ChatGPT写了篇关于macos的文章,花了30分钟,效果还不错!
 ```
 
-into:
+becomes:
 
 ```
 今天用 ChatGPT 写了篇关于 macOS 的文章，花了 30 分钟，效果还不错！
 ```
-
-with a change list annotating which rule each edit applies.
 
 ## Install
 
